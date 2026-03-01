@@ -1,0 +1,52 @@
+{% extends 'hotels/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5 fw-bold text-dark">აღმოაჩინე საუკეთესო სასტუმროები</h1>
+    <div class="card p-4 mb-5 shadow-sm border-0 bg-white rounded-4">
+        <form method="GET" action="{% url 'hotels_list' %}" class="row g-3 align-items-center">
+            <div class="col-md-9">
+                <label class="form-label small fw-bold text-muted">აირჩიეთ ქალაქი</label>
+                <select name="city" class="form-select border-0 bg-light py-2">
+                    <option value="">ყველა ქალაქი</option>
+                    {% for city in cities %}
+                        <option value="{{ city }}" {% if request.GET.city == city %}selected{% endif %}>{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">სასტუმროების ძებნა</button>
+            </div>
+        </form>
+    </div>
+    <div class="row">
+        {% for hotel in hotels %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+                    {% if hotel.pictures %}
+                        <img src="{{ hotel.pictures }}" class="card-img-top" alt="{{ hotel.name }}" style="height: 240px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-secondary text-white text-center py-5" style="height: 240px;">სურათი არ არის</div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column p-4">
+                        <h5 class="card-title fw-bold text-dark mb-2">{{ hotel.name }}</h5>
+                        <p class="card-text text-muted mb-3"><i class="bi bi-geo-alt-fill text-danger"></i> {{ hotel.city }}</p>
+                        <p class="card-text small text-secondary mb-4" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            {{ hotel.description }}
+                        </p>
+                        <div class="mt-auto">
+                            <a href="{% url 'hotel_detail' hotel.id %}" class="btn btn-dark w-100 fw-bold py-2 rounded-3">ნახვა და დაჯავშნა</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-info border-0 shadow-sm rounded-4">
+                    ამ ქალაქში სასტუმროები ჯერ არ გვაქვს დამატებული.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

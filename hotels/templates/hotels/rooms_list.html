@@ -1,0 +1,62 @@
+{% extends 'hotels/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">ყველა ნომერი</h1>
+    <form method="get" class="row g-3 mb-4 align-items-end" style="z-index:2; background:white;">
+        <div class="col-md-2">
+            <label for="check_in" class="form-label">ჩასვლის თარიღი</label>
+            <input type="date" id="check_in" name="check_in" class="form-control" value="{{ check_in|default:None }}" required>
+        </div>
+        <div class="col-md-2">
+            <label for="check_out" class="form-label">გასვლის თარიღი</label>
+            <input type="date" id="check_out" name="check_out" class="form-control" value="{{ check_out|default:None }}" required>
+        </div>
+        <div class="col-md-2">
+            <label for="type" class="form-label">ტიპი</label>
+            <select id="type" name="type" class="form-select">
+                <option value="">ყველა ტიპი</option>
+                {% for t in room_types %}
+                    <option value="{{ t }}" {% if selected_type == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="min_price" class="form-label">მინ. ფასი</label>
+            <input type="number" id="min_price" name="min_price" class="form-control" placeholder="მინ. ფასი" value="{{ min_price }}">
+        </div>
+        <div class="col-md-2">
+            <label for="max_price" class="form-label">მაქს. ფასი</label>
+            <input type="number" id="max_price" name="max_price" class="form-control" placeholder="მაქს. ფასი" value="{{ max_price }}">
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary">გაფილტვრა</button>
+        </div>
+        <div class="col-md-1 d-grid">
+            <a href="{% url 'rooms_list' %}" class="btn btn-secondary">Reset</a>
+        </div>
+    </form>
+    <div class="row">
+        {% for room in rooms %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if room.picture %}
+                        <img src="{{ room.picture }}" class="card-img-top" alt="{{ room.name }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ room.name }}</h5>
+                        <p class="text-muted">{{ room.hotel.name }} - {{ room.hotel.city }}</p>
+                        <p class="fw-bold text-success">{{ room.price_per_night }} ₾ / ღამე</p>
+                        <p>{{ room.description }}</p>
+                        <a href="{% url 'hotel_detail' room.hotel.id %}" class="btn btn-outline-dark btn-sm w-100">სასტუმროს ნახვა</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center">
+                <p class="alert alert-warning">ნომრები ვერ მოიძებნა.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

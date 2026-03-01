@@ -1,0 +1,35 @@
+{% extends 'hotels/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="jumbotron p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+        <h1 class="display-4 fw-bold text-primary">კეთილი იყოს თქვენი მობრძანება!</h1>
+        <p class="lead">იპოვნეთ და დაჯავშნეთ საუკეთესო სასტუმროები ჩვენთან.</p>
+        <hr class="my-4">
+        <a class="btn btn-primary btn-lg" href="{% url 'hotels_list' %}" role="button">ყველა სასტუმროს ნახვა</a>
+    </div>
+
+    <h2 class="text-center mb-4">რჩეული ნომრები</h2>
+    <div class="row">
+        {% for room in favorite_rooms %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if room.picture %}
+                        <img src="{{ room.picture }}" class="card-img-top rounded-top" alt="{{ room.name }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ room.name }}</h5>
+                        <p class="text-muted small">{{ room.hotel.name }} - {{ room.hotel.city }}</p>
+                        <p class="card-text text-success fw-bold">{{ room.price_per_night }} ₾ / ღამე</p>
+                        <a href="{% url 'hotel_detail' room.hotel.id %}?room_id={{ room.id }}" class="btn btn-outline-dark btn-sm w-100">დეტალები</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center">
+                <p class="alert alert-info">ამჟამად ფავორიტი ნომრები არ არის მონიშნული.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
